@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Réponse déjà enregistrée | Distritec</title>
   <style>
@@ -74,8 +75,13 @@
     .brand-sub {
       font-size: 12px;
       color: var(--text-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    }
+
+    .group-logo {
+      display: block;
+      height: 26px;
+      width: auto;
+      margin: 20px auto 0;
     }
 
     .icon-box {
@@ -132,13 +138,10 @@
   <div class="wrap">
     <div class="card">
       <div class="brand-row">
-        <img
-          src="https://www.dgroupe.fr/wp-content/uploads/2025/11/683614629ea4783e47c646ca_D-Groupe-logo-p-500.png"
-          alt="Logo Distritec"
-        />
+        <img src="/logo-distritec.png" alt="" onerror="this.remove()" />
         <div class="brand-text">
           <div class="brand-name">Distritec</div>
-          <div class="brand-sub">Solutions Supply Chain</div>
+          <div class="brand-sub">une société de D-Groupe</div>
         </div>
       </div>
 
@@ -154,6 +157,7 @@
       <div class="footer-note">
         Distritec vous remercie pour votre confiance.
       </div>
+      <img class="group-logo" src="/logo-dgroupe.png" alt="D-Groupe" onerror="this.remove()" />
     </div>
   </div>
 </body>

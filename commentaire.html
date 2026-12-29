@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Merci pour votre retour | Distritec</title>
 
@@ -77,8 +78,13 @@
     .brand-sub {
       font-size: 12px;
       color: var(--text-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    }
+
+    .group-logo {
+      display: block;
+      height: 26px;
+      width: auto;
+      margin: 20px auto 0;
     }
 
     h1 {
@@ -469,13 +475,10 @@
   <div class="wrap">
     <div class="card">
       <div class="brand-row">
-        <img
-          src="https://www.dgroupe.fr/wp-content/uploads/2025/11/683614629ea4783e47c646ca_D-Groupe-logo-p-500.png"
-          alt="Logo Distritec"
-        />
+        <img src="/logo-distritec.png" alt="" onerror="this.remove()" />
         <div class="brand-text">
           <div class="brand-name">Distritec</div>
-          <div class="brand-sub">Solutions Supply Chain</div>
+          <div class="brand-sub">une société de D-Groupe</div>
         </div>
       </div>
 
@@ -573,12 +576,12 @@
           <div class="review-box-inner">
             <div class="review-star">☆</div>
             <div>
-              Si vous le souhaitez, partagez votre expérience et aidez d’autres professionnels à nous faire confiance.
+              Si vous le souhaitez, vous pouvez aussi partager votre expérience sur Google.
             </div>
           </div>
 
           <a class="review-link" id="reviewLink" href="#" target="_blank" rel="noopener noreferrer">
-            Laisser un avis sur notre agence ↗
+            Laisser un avis Google ↗
           </a>
 
           <button class="no-thanks" onclick="hideReviewBox()">Non, merci</button>
@@ -586,21 +589,25 @@
       </div>
 
       <div class="footer-note" id="footerNote">
-        Votre retour aide Distritec à améliorer en continu la qualité de ses prestations.
+        Votre retour aide Distritec à améliorer en continu la qualité de ses prestations.<br />
+        <a href="https://dgroupe.fr/politique-de-confidentialite/" target="_blank" rel="noopener noreferrer" style="color: inherit;">Politique de confidentialité</a>
       </div>
+      <img class="group-logo" src="/logo-dgroupe.png" alt="D-Groupe" onerror="this.remove()" />
     </div>
   </div>
 
   <script>
-    const WEBHOOK_URL = 'https://n8n.srv958954.hstgr.cloud/webhook/a3f09222-6d0f-4668-92e6-7fa0ec62bfff';
+    const N8N = 'https://n8n.srv958954.hstgr.cloud/webhook';
+    const WEBHOOK_URL = N8N + '/a3f09222-6d0f-4668-92e6-7fa0ec62bfff';
+    const ETAT_URL = N8N + '/avis-statut';
 
     const p = new URLSearchParams(window.location.search);
-    const token = p.get('t') || '';
+    // Lien court : /a/TOKEN (ancien format accepté : ?t=TOKEN)
+    const court = window.location.pathname.match(/^\/a\/([^/]+)/);
+    const token = court ? decodeURIComponent(court[1]) : p.get('t') || '';
     const rawRating = p.get('r') || '';
 
-    const initialNote = rawRating.startsWith('x')
-      ? Number(rawRating.replace('x', ''))
-      : 0;
+    const initialNote = /^x[1-5]$/.test(rawRating) ? Number(rawRating[1]) : 0;
 
     let selectedRating = initialNote;
 
@@ -679,6 +686,34 @@
       }
     }
 
+    // Renvoie vers la bonne page si le lien ne peut plus servir
+    function rediriger(raison) {
+      if (raison === 'deja_repondu') { window.location.replace('/deja-repondu'); return true; }
+      if (raison === 'invalide') { window.location.replace('/lien-invalide'); return true; }
+      return false;
+    }
+
+    async function verifierLien() {
+      if (!token) { rediriger('invalide'); return; }
+      try {
+        const res = await fetch(ETAT_URL + '?t=' + encodeURIComponent(token));
+        if (res.ok) rediriger((await res.json()).etat);
+      } catch (e) {
+        // n8n ne répond pas : on laisse le formulaire, l'envoi signalera l'erreur
+      }
+    }
+
+    // Le lien Google est proposé à tous, quelle que soit la note (règle de Google)
+    function showReviewBox(data) {
+      const url = data && data.show_review === true ? String(data.review_url || '') : '';
+      if (url.startsWith('https://')) {
+        reviewLink.href = url;
+        reviewBox.style.display = 'block';
+      } else {
+        reviewBox.style.display = 'none';
+      }
+    }
+
     function showFinalScreen(data) {
       formBlock.classList.add('hidden');
       finalMessage.style.display = 'block';
@@ -697,7 +732,7 @@
           '<strong>Merci de nous aider à progresser.</strong><br /><br />' +
           'Vous pouvez maintenant fermer cette fenêtre.';
 
-        reviewBox.style.display = 'none';
+        showReviewBox(data);
         return;
       }
 
@@ -712,12 +747,7 @@
           'Votre satisfaction est notre priorité<br />' +
           'et nous motive à maintenir un haut niveau de qualité.';
 
-        if (data && data.show_review === true && data.review_url) {
-          reviewLink.href = data.review_url;
-          reviewBox.style.display = 'block';
-        } else {
-          reviewBox.style.display = 'none';
-        }
+        showReviewBox(data);
 
         return;
       }
@@ -733,11 +763,13 @@
         'Distritec vous remercie pour votre confiance.<br /><br />' +
         'Vous pouvez maintenant fermer cette fenêtre.';
 
-      reviewBox.style.display = 'none';
+      showReviewBox(data);
     }
 
     function hideReviewBox() {
       reviewBox.style.display = 'none';
+
+      if (selectedRating <= 3) return;
 
       finalText.innerHTML =
         'Merci, votre retour a bien été transmis.<br />' +
@@ -813,6 +845,9 @@
           data = {};
         }
 
+        if (rediriger(data.raison)) return;
+        if (data.ok !== true) throw new Error('Réponse non enregistrée');
+
         showFinalScreen(data);
       } catch (e) {
         err.textContent = 'Une erreur est survenue. Merci de réessayer.';
@@ -823,6 +858,7 @@
     }
 
     updateDynamicUI();
+    verifierLien();
   </script>
 </body>
 </html>
