@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merci pour votre retour | Distritec</title>
+
+  <style>
+    :root {
+      --brand-primary: #BB2A0A;
+      --brand-secondary: #9D9B8D;
+      --brand-bg: #f6f3ef;
+      --card-bg: #ffffff;
+      --text-main: #1f1f1c;
+      --text-soft: #5f5d57;
+      --border: #e7e2d9;
+      --green: #238747;
+      --green-soft: #eefaf2;
+      --green-border: #d9efe1;
+      --orange: #ff8a00;
+      --red-soft: #fff2f0;
+      --red-border: #f3b8ad;
+      --red-text: #b33425;
+      --star-off: #d7d3cc;
+      --star-on: #BB2A0A;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #faf8f5 0%, var(--brand-bg) 100%);
+      padding: 40px 16px;
+      color: var(--text-main);
+    }
+
+    .wrap {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .brand-row {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .brand-row img {
+      width: 190px;
+      height: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .group-logo {
+      display: block;
+      height: 40px;
+      width: auto;
+      margin: 20px auto 0;
+    }
+
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 28px;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .intro {
+      margin: 0 0 18px 0;
+      color: var(--text-soft);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .rating-box {
+      margin-top: 8px;
+      margin-bottom: 22px;
+      padding: 18px 18px 14px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fcfbf9;
+    }
+
+    .section-label {
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .stars {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .star-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      font-size: 38px;
+      line-height: 1;
+      color: var(--star-off);
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .star-btn.active {
+      color: var(--star-on);
+    }
+
+    .rating-text {
+      min-height: 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .negative-header {
+      display: none;
+      align-items: center;
+      gap: 14px;
+      margin: 22px 0 18px;
+    }
+
+    .sad-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #e33110 0%, #c82108 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+
+    .negative-title {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 800;
+      color: #151515;
+    }
+
+    .negative-alert {
+      display: none;
+      margin-bottom: 22px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--red-border);
+      background: var(--red-soft);
+      color: var(--red-text);
+      font-size: 14px;
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .negative-alert-inner {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .shield {
+      font-size: 25px;
+      line-height: 1;
+    }
+
+    .dynamic-block {
+      margin-top: 22px;
+    }
+
+    .dynamic-title {
+      margin: 0 0 10px 0;
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--text-main);
+    }
+
+    .dynamic-desc {
+      margin: 0 0 14px 0;
+      color: var(--text-soft);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .required-badge {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 11px;
+      color: var(--red-text);
+      background: #fdece6;
+      padding: 3px 8px;
+      border-radius: 999px;
+      vertical-align: middle;
+      font-weight: 800;
+    }
+
+    .field-label {
+      display: block;
+      margin: 16px 0 8px 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      outline: none;
+      background: #fcfbf9;
+      color: var(--text-main);
+      font-family: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    select:focus,
+    textarea:focus {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px rgba(187, 42, 10, 0.10);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    textarea::placeholder {
+      color: #9a978f;
+    }
+
+    .helper-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: var(--red-text);
+      font-size: 13px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    button.primary {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 14px;
+      background: var(--brand-primary);
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.2s ease;
+      font-family: inherit;
+    }
+
+    button.primary:hover {
+      opacity: 0.95;
+    }
+
+    button.primary:active {
+      transform: scale(0.995);
+    }
+
+    button.primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .err {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.6;
+      background: #fff1ef;
+      color: #b42318;
+    }
+
+    .final-message {
+      display: none;
+      margin-top: 16px;
+      padding: 16px 8px;
+      text-align: center;
+    }
+
+    .final-icon {
+      margin: 0 auto 22px auto;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pop 0.35s ease;
+    }
+
+    .final-icon.warning {
+      background: transparent;
+      color: var(--orange);
+      font-size: 78px;
+    }
+
+    .final-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      line-height: 1.25;
+      color: var(--green);
+    }
+
+    .final-title.warning {
+      color: var(--orange);
+    }
+
+    .final-text {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #4a4a4a;
+    }
+
+    .review-box {
+      display: none;
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #fbfffc;
+      border: 1px solid var(--green-border);
+      text-align: center;
+    }
+
+    .review-box-inner {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      text-align: left;
+      margin-bottom: 18px;
+      color: #355b40;
+      font-size: 15px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .review-star {
+      font-size: 34px;
+      color: var(--green);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .review-link {
+      display: block;
+      text-decoration: none;
+      background: var(--brand-primary);
+      color: #fff;
+      padding: 15px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .no-thanks {
+      display: inline-block;
+      margin-top: 16px;
+      color: var(--brand-primary);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #908d86;
+      line-height: 1.5;
+    }
+
+    #formBlock.hidden {
+      display: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.65); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 24px 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .brand-row img {
+        width: 170px;
+      }
+
+      .star-btn {
+        font-size: 34px;
+      }
+
+      .negative-title {
+        font-size: 19px;
+      }
+
+      .negative-header {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="brand-row">
+        <img src="/logo-distritec.png" alt="Distritec" width="190" height="36" />
+        <div class="brand-text">
+          <div class="brand-sub">une société de D-Groupe</div>
+        </div>
+      </div>
+
+      <div id="formBlock">
+        <h1>Votre retour nous aide à progresser</h1>
+        <p class="intro">
+          Merci de prendre quelques instants pour partager votre expérience.
+        </p>
+
+        <div class="rating-box">
+          <div class="section-label">Votre note</div>
+          <div class="stars" id="stars">
+            <button type="button" class="star-btn" data-value="1" aria-label="1 étoile">★</button>
+            <button type="button" class="star-btn" data-value="2" aria-label="2 étoiles">★</button>
+            <button type="button" class="star-btn" data-value="3" aria-label="3 étoiles">★</button>
+            <button type="button" class="star-btn" data-value="4" aria-label="4 étoiles">★</button>
+            <button type="button" class="star-btn" data-value="5" aria-label="5 étoiles">★</button>
+          </div>
+          <div class="rating-text" id="ratingText">Sélectionnez une note.</div>
+        </div>
+
+        <div class="negative-header" id="negativeHeader">
+          <div class="sad-icon">☹</div>
+          <h2 class="negative-title">
+            Nous sommes désolés que l’intervention n’ait pas été à la hauteur
+          </h2>
+        </div>
+
+        <div class="negative-alert" id="negativeAlert">
+          <div class="negative-alert-inner">
+            <div class="shield">🛡️</div>
+            <div>
+              Votre retour va être traité en priorité par notre équipe qualité afin de comprendre la situation et éviter que cela ne se reproduise.
+            </div>
+          </div>
+        </div>
+
+        <div class="dynamic-block">
+          <h2 class="dynamic-title" id="dynamicTitle">Un commentaire complémentaire ?</h2>
+          <p class="dynamic-desc" id="dynamicDesc">
+            Votre retour nous aide à améliorer en continu la qualité de nos prestations.
+          </p>
+
+          <div id="lowRatingBlock" class="hidden">
+            <label class="field-label" for="reasonSelect">
+              Quel est le motif principal de votre insatisfaction ?
+              <span class="required-badge">Obligatoire</span>
+            </label>
+
+            <select id="reasonSelect">
+              <option value="">Sélectionnez une raison</option>
+              <option value="Rendez-vous / planification">Rendez-vous / planification</option>
+              <option value="Prestation non réalisée ou partielle">Prestation non réalisée ou partielle</option>
+              <option value="Litige / Avarie">Litige / Avarie</option>
+              <option value="Comportement de notre conducteur">Comportement de notre conducteur</option>
+              <option value="Problème ne concerne pas Distritec">Problème ne concerne pas Distritec</option>
+              <option value="Autres">Autres</option>
+            </select>
+
+            <div class="helper-box">
+              Merci de nous préciser ce qui n’allait pas et ce qui pourrait être amélioré.
+            </div>
+          </div>
+
+          <label class="field-label" for="commentaire" id="commentLabel">
+            Votre commentaire
+          </label>
+
+          <textarea
+            id="commentaire"
+            placeholder="Dites-nous quelques mots sur votre expérience..."
+          ></textarea>
+        </div>
+
+        <button class="primary" id="sendBtn" onclick="envoyer()">Envoyer mon retour</button>
+
+        <div class="err" id="err">
+          Une erreur est survenue. Merci de réessayer.
+        </div>
+      </div>
+
+      <div class="final-message" id="finalMessage">
+        <div class="final-icon" id="finalIcon">✓</div>
+
+        <div class="final-title" id="finalTitle">
+          Merci pour votre retour !
+        </div>
+
+        <div class="final-text" id="finalText">
+          Votre satisfaction est notre priorité<br />
+          et nous motive à maintenir un haut niveau de qualité.
+        </div>
+
+        <div class="review-box" id="reviewBox">
+          <div class="review-box-inner">
+            <div class="review-star">☆</div>
+            <div>
+              Si vous le souhaitez, vous pouvez aussi partager votre expérience sur Google.
+            </div>
+          </div>
+
+          <a class="review-link" id="reviewLink" href="#" target="_blank" rel="noopener noreferrer">
+            Laisser un avis Google ↗
+          </a>
+
+          <button class="no-thanks" onclick="hideReviewBox()">Non, merci</button>
+        </div>
+      </div>
+
+      <div class="footer-note" id="footerNote">
+        Votre retour aide Distritec à améliorer en continu la qualité de ses prestations.<br />
+        <a href="https://dgroupe.fr/politique-de-confidentialite/" target="_blank" rel="noopener noreferrer" style="color: inherit;">Politique de confidentialité</a>
+      </div>
+      <img class="group-logo" src="/logo-dgroupe.png" alt="D-Groupe" onerror="this.remove()" />
+    </div>
+  </div>
+
+  <script>
+    const N8N = 'https://n8n.srv958954.hstgr.cloud/webhook';
+    const WEBHOOK_URL = N8N + '/a3f09222-6d0f-4668-92e6-7fa0ec62bfff';
+    const ETAT_URL = N8N + '/avis-statut';
+
+    const p = new URLSearchParams(window.location.search);
+    // Lien court : /a/TOKEN (ancien format accepté : ?t=TOKEN)
+    const court = window.location.pathname.match(/^\/a\/([^/]+)/);
+    const token = court ? decodeURIComponent(court[1]) : p.get('t') || '';
+    const rawRating = p.get('r') || '';
+
+    const initialNote = /^x[1-5]$/.test(rawRating) ? Number(rawRating[1]) : 0;
+
+    let selectedRating = initialNote;
+
+    const ratingText = document.getElementById('ratingText');
+    const stars = Array.from(document.querySelectorAll('.star-btn'));
+    const dynamicTitle = document.getElementById('dynamicTitle');
+    const dynamicDesc = document.getElementById('dynamicDesc');
+    const lowRatingBlock = document.getElementById('lowRatingBlock');
+    const reasonSelect = document.getElementById('reasonSelect');
+    const commentLabel = document.getElementById('commentLabel');
+    const commentaire = document.getElementById('commentaire');
+    const err = document.getElementById('err');
+    const sendBtn = document.getElementById('sendBtn');
+    const formBlock = document.getElementById('formBlock');
+    const finalMessage = document.getElementById('finalMessage');
+    const finalIcon = document.getElementById('finalIcon');
+    const finalTitle = document.getElementById('finalTitle');
+    const finalText = document.getElementById('finalText');
+    const reviewBox = document.getElementById('reviewBox');
+    const reviewLink = document.getElementById('reviewLink');
+    const negativeHeader = document.getElementById('negativeHeader');
+    const negativeAlert = document.getElementById('negativeAlert');
+    const footerNote = document.getElementById('footerNote');
+
+    const ratingLabels = {
+      1: 'Très insatisfait',
+      2: 'Insatisfait',
+      3: 'Mitigé',
+      4: 'Satisfait',
+      5: 'Très satisfait'
+    };
+
+    function updateStars(rating) {
+      stars.forEach((star, index) => {
+        const starValue = index + 1;
+        star.classList.toggle('active', starValue <= rating);
+      });
+    }
+
+    function updateDynamicUI() {
+      updateStars(selectedRating);
+
+      if (selectedRating > 0) {
+        ratingText.textContent = `${selectedRating}/5 — ${ratingLabels[selectedRating]}`;
+      } else {
+        ratingText.textContent = 'Sélectionnez une note.';
+      }
+
+      if (selectedRating >= 1 && selectedRating <= 3) {
+        negativeHeader.style.display = 'flex';
+        negativeAlert.style.display = 'block';
+
+        dynamicTitle.textContent = 'Pour quelle raison n’êtes-vous pas totalement satisfait ?';
+        dynamicDesc.textContent =
+          'Votre retour est important pour nous permettre d’identifier précisément ce qui n’a pas répondu à vos attentes.';
+
+        lowRatingBlock.classList.remove('hidden');
+
+        commentLabel.innerHTML =
+          'Votre commentaire <span class="required-badge">Obligatoire</span>';
+
+        commentaire.placeholder =
+          "Décrivez-nous ce qui n’allait pas et ce qui pourrait être amélioré...";
+      } else {
+        negativeHeader.style.display = 'none';
+        negativeAlert.style.display = 'none';
+
+        dynamicTitle.textContent = 'Un commentaire complémentaire ?';
+        dynamicDesc.textContent =
+          'Votre retour nous aide à améliorer en continu la qualité de nos prestations.';
+
+        lowRatingBlock.classList.add('hidden');
+
+        commentLabel.innerHTML = 'Votre commentaire';
+        commentaire.placeholder = 'Dites-nous quelques mots sur votre expérience...';
+      }
+    }
+
+    // Renvoie vers la bonne page si le lien ne peut plus servir
+    function rediriger(raison) {
+      if (raison === 'deja_repondu') { window.location.replace('/deja-repondu'); return true; }
+      if (raison === 'invalide') { window.location.replace('/lien-invalide'); return true; }
+      return false;
+    }
+
+    async function verifierLien() {
+      if (!token) { rediriger('invalide'); return; }
+      try {
+        const res = await fetch(ETAT_URL + '?t=' + encodeURIComponent(token));
+        if (res.ok) rediriger((await res.json()).etat);
+      } catch (e) {
+        // n8n ne répond pas : on laisse le formulaire, l'envoi signalera l'erreur
+      }
+    }
+
+    // Le lien Google est proposé à tous, quelle que soit la note (règle de Google)
+    function showReviewBox(data) {
+      const url = data && data.show_review === true ? String(data.review_url || '') : '';
+      if (url.startsWith('https://')) {
+        reviewLink.href = url;
+        reviewBox.style.display = 'block';
+      } else {
+        reviewBox.style.display = 'none';
+      }
+    }
+
+    function showFinalScreen(data) {
+      formBlock.classList.add('hidden');
+      finalMessage.style.display = 'block';
+      footerNote.style.display = 'none';
+
+      if (selectedRating >= 1 && selectedRating <= 3) {
+        finalIcon.className = 'final-icon warning';
+        finalIcon.textContent = '⚠';
+
+        finalTitle.className = 'final-title warning';
+        finalTitle.innerHTML = 'Votre retour a été transmis à<br />notre équipe qualité';
+
+        finalText.innerHTML =
+          'Un responsable peut être amené à vous recontacter<br />' +
+          'afin de mieux comprendre la situation.<br /><br />' +
+          '<strong>Merci de nous aider à progresser.</strong><br /><br />' +
+          'Vous pouvez maintenant fermer cette fenêtre.';
+
+        showReviewBox(data);
+        return;
+      }
+
+      if (selectedRating === 5) {
+        finalIcon.className = 'final-icon';
+        finalIcon.textContent = '✓';
+
+        finalTitle.className = 'final-title';
+        finalTitle.innerHTML = 'Merci pour votre retour !';
+
+        finalText.innerHTML =
+          'Votre satisfaction est notre priorité<br />' +
+          'et nous motive à maintenir un haut niveau de qualité.';
+
+        showReviewBox(data);
+
+        return;
+      }
+
+      finalIcon.className = 'final-icon';
+      finalIcon.textContent = '✓';
+
+      finalTitle.className = 'final-title';
+      finalTitle.innerHTML = 'Retour bien transmis';
+
+      finalText.innerHTML =
+        'Merci, votre retour a bien été transmis.<br />' +
+        'Distritec vous remercie pour votre confiance.<br /><br />' +
+        'Vous pouvez maintenant fermer cette fenêtre.';
+
+      showReviewBox(data);
+    }
+
+    function hideReviewBox() {
+      reviewBox.style.display = 'none';
+
+      if (selectedRating <= 3) return;
+
+      finalText.innerHTML =
+        'Merci, votre retour a bien été transmis.<br />' +
+        'Distritec vous remercie pour votre confiance.<br /><br />' +
+        'Vous pouvez maintenant fermer cette fenêtre.';
+    }
+
+    stars.forEach((star) => {
+      star.addEventListener('click', () => {
+        selectedRating = Number(star.dataset.value);
+        updateDynamicUI();
+      });
+    });
+
+    async function envoyer() {
+      const commentValue = commentaire.value.trim();
+      const reasonValue = reasonSelect.value.trim();
+
+      err.style.display = 'none';
+
+      if (!token) {
+        err.textContent = 'Lien invalide. Merci de contacter Distritec.';
+        err.style.display = 'block';
+        return;
+      }
+
+      if (!selectedRating || selectedRating < 1 || selectedRating > 5) {
+        err.textContent = 'Merci de sélectionner une note avant d’envoyer votre retour.';
+        err.style.display = 'block';
+        return;
+      }
+
+      if (selectedRating <= 3) {
+        if (!reasonValue) {
+          err.textContent = 'Merci de sélectionner le motif principal de votre insatisfaction.';
+          err.style.display = 'block';
+          return;
+        }
+
+        if (!commentValue) {
+          err.textContent = 'Merci de préciser ce qui n’allait pas et ce qui pourrait être amélioré.';
+          err.style.display = 'block';
+          return;
+        }
+      }
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Envoi en cours...';
+
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            token,
+            note: selectedRating,
+            note_initiale: initialNote || '',
+            commentaire: commentValue,
+            motif_insatisfaction: selectedRating <= 3 ? reasonValue : '',
+            date: new Date().toISOString()
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error('Erreur webhook');
+        }
+
+        let data = {};
+
+        try {
+          data = await res.json();
+        } catch (e) {
+          data = {};
+        }
+
+        if (rediriger(data.raison)) return;
+        if (data.ok !== true) throw new Error('Réponse non enregistrée');
+
+        showFinalScreen(data);
+      } catch (e) {
+        err.textContent = 'Une erreur est survenue. Merci de réessayer.';
+        err.style.display = 'block';
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Envoyer mon retour';
+      }
+    }
+
+    updateDynamicUI();
+    verifierLien();
+  </script>
+</body>
+</html>
